@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تهنئة للبشمهندسة نيچار</title>
+    <!-- استيراد خط تجول الأنيق من جوجل -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d4af37; /* ذهبي */
+            --secondary-color: #8e2de2; /* لافندر داكن */
+            --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* خلفية مبهجة بفقاعات متساقطة خفيفة */
+        .background-decor {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .sparkle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(212,175,55,0.6) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        /* حاوية الكارت الرئيسية */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), 
+                        0 5px 15px rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transform: translateY(30px);
+            opacity: 0;
+            animation: slideUp 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        /* أيقونة التاج أو الزينة العلوية */
+        .card-header-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .title {
+            font-size: 1.5rem;
+            color: #555;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .name {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #333;
+            background: linear-gradient(120deg, #d4af37, #aa7c11, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+            text-shadow: 0px 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* الإطار الخاص بالجملة المميزة */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-right: 4px solid var(--primary-color);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px 15px;
+            border-radius: 12px;
+            margin: 25px 0;
+            box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.05);
+        }
+
+        .highlight-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #3e2723;
+            line-height: 1.6;
+        }
+
+        .congrats-text {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* زر تفاعلي ناعم لمشاركة الفرحة */
+        .btn-share {
+            background: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%);
+            color: #fff;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(170, 124, 17, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-share:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(170, 124, 17, 0.6);
+        }
+
+        /* حركة ظهور الكارت */
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* حركة نبض الأيقونة */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* حركة جزيئات الخلفية */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            50% { transform: translateY(-40px) translateX(20px); opacity: 0.8; }
+        }
+
+        /* تعديلات للشاشات الصغيرة */
+        @media (max-width: 480px) {
+            .card-container {
+                padding: 30px 20px;
+            }
+            .name {
+                font-size: 2rem;
+            }
+            .highlight-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- جزيئات لامعة متحركة في الخلفية -->
+    <div class="background-decor">
+        <div class="sparkle" style="width: 20px; height: 20px; top: 15%; left: 10%; animation-delay: 0s;"></div>
+        <div class="sparkle" style="width: 15px; height: 15px; top: 75%; left: 80%; animation-delay: 2s;"></div>
+        <div class="sparkle" style="width: 25px; height: 25px; top: 40%; left: 85%; animation-delay: 4s;"></div>
+        <div class="sparkle" style="width: 18px; height: 18px; top: 80%; left: 15%; animation-delay: 1s;"></div>
+    </div>
+
+    <!-- الكارت الرئيسي -->
+    <div class="card-container">
+        <div class="card-header-icon">✨💍✨</div>
+        
+        <h2 class="title">ألف مبروك يا</h2>
+        <h1 class="name">البشمهندسة نيچار</h1>
+
+        <div class="highlight-box">
+            <p class="highlight-text">
+                "الليلة ليلة فارس.. <br>
+                ربك هو الحارس"
+            </p>
+        </div>
+
+        <p class="congrats-text">
+            بأجمل المشاعر القلبية، نهنئكِ بليلة العمر السعيدة. نسأل الله أن يملأ حياتك الجديدة بالتوفيق والبهجة، وأن يبارك لك ويجمع بينك وبين احلامك في خير دائماً.
+        </p>
+
+        <!-- زر تفاعلي للزينة (يمكن توجيهه لصفحة أخرى أو تركه كشكل جمالي) -->
+        <a href="#" class="btn-share" onclick="alert('دامت بيوتكم عامرة بالأفراح والمسرات! 🎉')">شاركونا الفرحة ♥️</a>
+    </div>
+
+</body>
+</html>
